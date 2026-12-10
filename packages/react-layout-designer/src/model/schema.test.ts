@@ -29,9 +29,11 @@ describe('zod schemas', () => {
 
   it('rejects a zero order and an unknown alignment', () => {
     const base = makeLayout()[0];
-    expect(layoutSectionSchema.safeParse({ ...base, ui: { ...base?.ui, order: 0 } }).success).toBe(false);
-    expect(layoutSectionSchema.safeParse({ ...base, ui: { ...base?.ui, align: 'justify' } }).success).toBe(
+    expect(layoutSectionSchema.safeParse({ ...base, ui: { ...base?.ui, order: 0 } }).success).toBe(
       false,
     );
+    expect(
+      layoutSectionSchema.safeParse({ ...base, ui: { ...base?.ui, align: 'justify' } }).success,
+    ).toBe(false);
   });
 });

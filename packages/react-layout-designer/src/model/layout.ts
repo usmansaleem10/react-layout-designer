@@ -1,10 +1,4 @@
-import {
-  HEADING_MAX,
-  HEIGHT_MAX_MM,
-  HEIGHT_MIN_MM,
-  SECTION_KEY_PATTERN,
-  TEXT_MAX,
-} from './schema';
+import { HEADING_MAX, HEIGHT_MAX_MM, HEIGHT_MIN_MM, SECTION_KEY_PATTERN, TEXT_MAX } from './schema';
 import type {
   Align,
   LayoutIssue,
@@ -41,7 +35,7 @@ function applyOrder(
   keys: readonly string[],
 ): LayoutSection[] {
   const position = new Map(keys.map((key, index) => [key, index + 1]));
-  let changed = false;
+  let changed = false as boolean;
   const next = sections.map((section) => {
     const order = position.get(section.key) ?? section[target].order;
     if (order === section[target].order) return section;
@@ -107,7 +101,7 @@ function updateSection(
   key: string,
   update: (section: LayoutSection) => LayoutSection,
 ): LayoutSection[] {
-  let changed = false;
+  let changed = false as boolean;
   const next = sections.map((section) => {
     if (section.key !== key) return section;
     const updated = update(section);
@@ -117,10 +111,7 @@ function updateSection(
   return changed ? next : (sections as LayoutSection[]);
 }
 
-function lockedReason(
-  definitions: readonly LayoutSectionDefinition[],
-  key: string,
-): string | null {
+function lockedReason(definitions: readonly LayoutSectionDefinition[], key: string): string | null {
   return definitions.find((definition) => definition.key === key)?.locked ?? null;
 }
 
@@ -142,7 +133,9 @@ export function setShow(
 ): LayoutSection[] {
   if (!show && isLocked(definitions, key)) return sections as LayoutSection[];
   return updateSection(sections, key, (section) =>
-    section[target].show === show ? section : { ...section, [target]: { ...section[target], show } },
+    section[target].show === show
+      ? section
+      : { ...section, [target]: { ...section[target], show } },
   );
 }
 

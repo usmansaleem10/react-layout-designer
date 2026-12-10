@@ -88,16 +88,12 @@ export function useLayoutHistory<T>(
   initial: T | (() => T),
   { limit = 100 }: UseLayoutHistoryOptions = {},
 ): LayoutHistory<T> {
-  const [state, dispatch] = useReducer(
-    historyReducer<T>,
-    initial,
-    (init): State<T> => ({
-      past: [],
-      present: typeof init === 'function' ? (init as () => T)() : init,
-      future: [],
-      lastCoalesceKey: undefined,
-    }),
-  );
+  const [state, dispatch] = useReducer(historyReducer<T>, initial, (init): State<T> => ({
+    past: [],
+    present: typeof init === 'function' ? (init as () => T)() : init,
+    future: [],
+    lastCoalesceKey: undefined,
+  }));
 
   const set = useCallback(
     (next: T, meta?: HistoryChangeMeta) => {

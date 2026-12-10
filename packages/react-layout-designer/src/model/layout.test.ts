@@ -31,7 +31,13 @@ const codes = (sections: LayoutSection[]) => validate(sections, definitions).map
 describe('createLayout', () => {
   it('creates one visible, left-aligned dynamic section per definition in order', () => {
     const layout = createLayout(definitions);
-    expect(layout.map((s) => s.key)).toEqual(['patient', 'vitals', 'growth', 'medicines', 'advice']);
+    expect(layout.map((s) => s.key)).toEqual([
+      'patient',
+      'vitals',
+      'growth',
+      'medicines',
+      'advice',
+    ]);
     expect(layout[0]).toEqual({
       key: 'patient',
       heading: 'Patient details',
@@ -47,15 +53,29 @@ describe('createLayout', () => {
 describe('sortByOrder / orderedKeys', () => {
   it('sorts by the target order and keeps array order on ties', () => {
     const layout = makeLayout().map((s, i) => ({ ...s, ui: { ...s.ui, order: i < 2 ? 9 : 1 } }));
-    expect(orderedKeys(layout, 'ui')).toEqual(['growth', 'medicines', 'advice', 'patient', 'vitals']);
-    expect(sortByOrder(layout, 'print').map((s) => s.key)).toEqual(orderedKeys(makeLayout(), 'print'));
+    expect(orderedKeys(layout, 'ui')).toEqual([
+      'growth',
+      'medicines',
+      'advice',
+      'patient',
+      'vitals',
+    ]);
+    expect(sortByOrder(layout, 'print').map((s) => s.key)).toEqual(
+      orderedKeys(makeLayout(), 'print'),
+    );
   });
 });
 
 describe('reorder', () => {
   it('moves a section to a new index and keeps orders contiguous', () => {
     const next = reorder(makeLayout(), 'print', 'advice', 0);
-    expect(orderedKeys(next, 'print')).toEqual(['advice', 'patient', 'vitals', 'growth', 'medicines']);
+    expect(orderedKeys(next, 'print')).toEqual([
+      'advice',
+      'patient',
+      'vitals',
+      'growth',
+      'medicines',
+    ]);
     expect(next.map((s) => s.print.order).sort()).toEqual([1, 2, 3, 4, 5]);
   });
 
@@ -141,9 +161,9 @@ describe('setShow / toggle', () => {
     const layout = makeLayout().map((s) =>
       s.key === 'patient' ? { ...s, ui: { ...s.ui, show: false } } : s,
     );
-    expect(toggle(layout, 'ui', 'patient', definitions).find((s) => s.key === 'patient')?.ui.show).toBe(
-      true,
-    );
+    expect(
+      toggle(layout, 'ui', 'patient', definitions).find((s) => s.key === 'patient')?.ui.show,
+    ).toBe(true);
   });
 
   it('is a no-op for unknown keys and unchanged values', () => {
@@ -175,15 +195,19 @@ describe('setHeight', () => {
     [250, 200],
     [12.6, 13],
   ])('stores %s mm as %s mm', (input, expected) => {
-    expect(setHeight(makeLayout(), 'advice', input).find((s) => s.key === 'advice')?.print.heightMm).toBe(
-      expected,
-    );
+    expect(
+      setHeight(makeLayout(), 'advice', input).find((s) => s.key === 'advice')?.print.heightMm,
+    ).toBe(expected);
   });
 
   it('clears the height with null or non-finite values', () => {
     const withHeight = setHeight(makeLayout(), 'advice', 30);
-    expect(setHeight(withHeight, 'advice', null).find((s) => s.key === 'advice')?.print.heightMm).toBeNull();
-    expect(setHeight(withHeight, 'advice', Number.NaN).find((s) => s.key === 'advice')?.print.heightMm).toBeNull();
+    expect(
+      setHeight(withHeight, 'advice', null).find((s) => s.key === 'advice')?.print.heightMm,
+    ).toBeNull();
+    expect(
+      setHeight(withHeight, 'advice', Number.NaN).find((s) => s.key === 'advice')?.print.heightMm,
+    ).toBeNull();
   });
 });
 
@@ -191,9 +215,9 @@ describe('setType / setText / setHeading', () => {
   it('makes an optional section static and back', () => {
     const next = setType(makeLayout(), 'advice', 'static', definitions);
     expect(next.find((s) => s.key === 'advice')?.type).toBe('static');
-    expect(setType(next, 'advice', 'dynamic', definitions).find((s) => s.key === 'advice')?.type).toBe(
-      'dynamic',
-    );
+    expect(
+      setType(next, 'advice', 'dynamic', definitions).find((s) => s.key === 'advice')?.type,
+    ).toBe('dynamic');
   });
 
   it('never makes a locked section static', () => {
@@ -231,7 +255,14 @@ describe('uniqueKey / insertStaticAfter / removeSection', () => {
     const layout = reorder(makeLayout(), 'ui', 'vitals', 4);
     const { sections, key } = insertStaticAfter(layout, 'vitals');
     expect(key).toBe('note');
-    expect(orderedKeys(sections, 'print')).toEqual(['patient', 'vitals', 'note', 'growth', 'medicines', 'advice']);
+    expect(orderedKeys(sections, 'print')).toEqual([
+      'patient',
+      'vitals',
+      'note',
+      'growth',
+      'medicines',
+      'advice',
+    ]);
     expect(orderedKeys(sections, 'ui').slice(-2)).toEqual(['vitals', 'note']);
     expect(sections.find((s) => s.key === 'note')?.type).toBe('static');
 
@@ -259,7 +290,11 @@ describe('syncWithDefinitions', () => {
     const partial = normalizeOrders(
       makeLayout()
         .filter((s) => s.key !== 'advice')
-        .map((s) => (s.key === 'patient' ? { ...s, type: 'static' as const, print: { ...s.print, show: false } } : s)),
+        .map((s) =>
+          s.key === 'patient'
+            ? { ...s, type: 'static' as const, print: { ...s.print, show: false } }
+            : s,
+        ),
     );
     const next = syncWithDefinitions(partial, definitions);
     expect(orderedKeys(next, 'print').at(-1)).toBe('advice');
@@ -289,10 +324,21 @@ describe('validate', () => {
 
   it('flags invalid and duplicate keys', () => {
     const layout = makeLayout();
-    const first = layout[0] as LayoutSection;
-    const bad = [...layout, { ...first, key: 'Bad-Key', ui: { ...first.ui, order: 6 }, print: { ...first.print, order: 6 } }];
+    const first = layout[0]!;
+    const bad = [
+      ...layout,
+      {
+        ...first,
+        key: 'Bad-Key',
+        ui: { ...first.ui, order: 6 },
+        print: { ...first.print, order: 6 },
+      },
+    ];
     expect(codes(bad)).toContain('invalid_key');
-    const dup = [...layout, { ...first, ui: { ...first.ui, order: 6 }, print: { ...first.print, order: 6 } }];
+    const dup = [
+      ...layout,
+      { ...first, ui: { ...first.ui, order: 6 }, print: { ...first.print, order: 6 } },
+    ];
     expect(codes(dup)).toContain('duplicate_key');
   });
 
@@ -301,7 +347,9 @@ describe('validate', () => {
     layout = setHeading(layout, 'advice', 'x'.repeat(81));
     layout = setType(layout, 'growth', 'static');
     layout = layout.map((s) =>
-      s.key === 'medicines' ? { ...s, text: 'y'.repeat(1001), print: { ...s.print, heightMm: 500 } } : s,
+      s.key === 'medicines'
+        ? { ...s, text: 'y'.repeat(1001), print: { ...s.print, heightMm: 500 } }
+        : s,
     );
     const issues = validate(layout, definitions);
     expect(issues.map((i) => i.code)).toEqual(
@@ -334,7 +382,9 @@ describe('validate', () => {
   });
 
   it('flags non-contiguous orders per target', () => {
-    const layout = makeLayout().map((s) => (s.key === 'advice' ? { ...s, ui: { ...s.ui, order: 9 } } : s));
+    const layout = makeLayout().map((s) =>
+      s.key === 'advice' ? { ...s, ui: { ...s.ui, order: 9 } } : s,
+    );
     const issues = validate(layout, definitions);
     expect(issues).toEqual([
       expect.objectContaining({ code: 'order_not_contiguous', target: 'ui', key: null }),
@@ -345,7 +395,7 @@ describe('validate', () => {
     const layout = normalizeOrders(
       makeLayout()
         .filter((s) => s.key !== 'advice')
-        .concat({ ...(makeLayout()[0] as LayoutSection), key: 'mystery', heading: 'Mystery' }),
+        .concat({ ...makeLayout()[0]!, key: 'mystery', heading: 'Mystery' }),
     );
     expect(codes(layout)).toEqual(['unknown_dynamic', 'missing_definition']);
     // Without definitions, unknown keys are allowed.

@@ -1,7 +1,9 @@
-dist
-dist-demo
-coverage
+**/dist
+**/coverage
 pnpm-lock.yaml
-playwright-report
-test-results
+**/playwright-report
+**/test-results
 docs/screenshots
+packages/react-layout-designer/src/tokens.css
+.changeset/*.md
+CHANGELOG.md

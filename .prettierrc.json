@@ -3,5 +3,10 @@
   "printWidth": 100,
   "trailingComma": "all",
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindStylesheet": "./src/styles.css"
+  "overrides": [
+    {
+      "files": "packages/react-layout-designer/**",
+      "options": { "tailwindStylesheet": "./packages/react-layout-designer/src/styles.css" }
+    }
+  ]
 }
