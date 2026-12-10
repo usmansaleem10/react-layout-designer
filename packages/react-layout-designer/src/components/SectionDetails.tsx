@@ -1,9 +1,9 @@
 import { ToggleGroup } from 'radix-ui';
 import { useId } from 'react';
-import { cn } from '../lib/cn';
-import { HEADING_MAX, TEXT_MAX } from '../model/schema';
-import type { RowContext, RowModel } from './types';
-import { focusRing, inputBase } from './ui/styles';
+import { cn } from '../lib/cn.js';
+import { HEADING_MAX, TEXT_MAX } from '../model/constants.js';
+import type { RowContext, RowModel } from './types.js';
+import { focusRing, inputBase } from './ui/styles.js';
 
 interface SectionDetailsProps extends RowModel, RowContext {
   id: string;
@@ -46,7 +46,8 @@ export function SectionDetails({
             id={headingId}
             value={section.heading}
             maxLength={HEADING_MAX}
-            aria-invalid={section.heading.trim() === '' || undefined}
+            placeholder={labels.headingPlaceholder}
+            aria-invalid={(custom && section.heading.trim() === '') || undefined}
             onChange={(event) => actions.setHeading(section.key, event.target.value)}
             className={cn(inputBase, 'rld:h-8 rld:w-full rld:px-2.5')}
           />

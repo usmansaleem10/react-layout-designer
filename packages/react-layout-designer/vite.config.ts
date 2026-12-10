@@ -15,10 +15,14 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: true,
     minify: false,
+    cssCodeSplit: true,
     lib: {
-      entry: { index: resolve(import.meta.dirname, 'src/index.ts') },
+      entry: {
+        index: resolve(import.meta.dirname, 'src/index.ts'),
+        // Built as its own entry so the stylesheet never leaks into the JS or the types.
+        styles: resolve(import.meta.dirname, 'src/styles.css'),
+      },
       formats: ['es'],
-      cssFileName: 'styles',
     },
     rolldownOptions: {
       external,

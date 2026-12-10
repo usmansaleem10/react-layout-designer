@@ -1,6 +1,6 @@
 import { Tooltip } from 'radix-ui';
 import type { ReactElement, ReactNode } from 'react';
-import { usePortalContainer } from '../context';
+import { usePortalContainer } from '../context.js';
 
 interface HintProps {
   label: ReactNode;

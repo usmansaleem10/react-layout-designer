@@ -23,20 +23,25 @@ import { LayoutList } from 'lucide-react';
 import { Direction, Tooltip } from 'radix-ui';
 import { flushSync } from 'react-dom';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import type { LayoutHistoryControls } from '../hooks/useLayoutHistory';
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { defaultLabels, type DesignerLabels } from '../labels';
-import { cn } from '../lib/cn';
-import { isApplePlatform, isTextField } from '../lib/platform';
-import * as model from '../model/layout';
-import type { LayoutIssue, LayoutSection, LayoutSectionDefinition, Target } from '../model/types';
-import { mergeThemeOptions, useLayoutDesignerTheme, type ColorScheme } from '../theme/context';
-import { themeToCssVars, type Density, type LayoutDesignerTheme } from '../theme/tokens';
-import { PortalContainerContext } from './context';
-import { PaperPreview, ScreenPreview, type RenderSectionPreview } from './previews';
-import { SectionRowView, SortableSectionRow } from './SectionRow';
-import { Toolbar } from './Toolbar';
-import type { LayoutDesignerClassNames, RowActions } from './types';
+import type { LayoutHistoryControls } from '../hooks/useLayoutHistory.js';
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js';
+import { defaultLabels, type DesignerLabels } from '../labels.js';
+import { cn } from '../lib/cn.js';
+import { isApplePlatform, isTextField } from '../lib/platform.js';
+import * as model from '../model/layout.js';
+import type {
+  LayoutIssue,
+  LayoutSection,
+  LayoutSectionDefinition,
+  Target,
+} from '../model/types.js';
+import { mergeThemeOptions, useLayoutDesignerTheme, type ColorScheme } from '../theme/context.js';
+import { themeToCssVars, type Density, type LayoutDesignerTheme } from '../theme/tokens.js';
+import { PortalContainerContext } from './context.js';
+import { PaperPreview, ScreenPreview, type RenderSectionPreview } from './previews.js';
+import { SectionRowView, SortableSectionRow } from './SectionRow.js';
+import { Toolbar } from './Toolbar.js';
+import type { LayoutDesignerClassNames, RowActions } from './types.js';
 
 export type LayoutAction =
   | 'reorder'
@@ -84,8 +89,13 @@ export interface LayoutDesignerProps {
   onTargetChange?: ((target: Target) => void) | undefined;
   /** Override any user-facing string, e.g. to translate. */
   labels?: Partial<DesignerLabels> | undefined;
-  /** Text direction. Logical CSS properties make the layout mirror correctly. */
+  /** Interface direction. Logical CSS properties make the layout mirror correctly. */
   dir?: 'ltr' | 'rtl' | undefined;
+  /**
+   * Direction of the document shown in the preview. Defaults to `dir`; set it when the
+   * interface and the document differ, e.g. an Urdu interface printing English reports.
+   */
+  documentDir?: 'ltr' | 'rtl' | undefined;
   /** Token overrides written as CSS variables on the root. */
   theme?: LayoutDesignerTheme | undefined;
   colorScheme?: ColorScheme | undefined;
@@ -116,6 +126,7 @@ export function LayoutDesigner(props: LayoutDesignerProps) {
     dir = 'ltr',
     classNames = {},
   } = props;
+  const documentDir = props.documentDir ?? dir;
 
   const labels = useMemo<DesignerLabels>(
     () => ({ ...defaultLabels, ...props.labels }),
@@ -173,9 +184,9 @@ export function LayoutDesigner(props: LayoutDesignerProps) {
 
   const position = (key: string) => keys.indexOf(key) + 1;
   const headingOf = (key: UniqueIdentifier) => {
-    const heading = value.find((s) => s.key === key)?.heading.trim();
-    if (heading) return heading;
-    return definitionByKey.get(String(key))?.label ?? String(key);
+    const label = definitionByKey.get(String(key))?.label;
+    if (label) return label;
+    return value.find((s) => s.key === key)?.heading.trim() ?? String(key);
   };
 
   const commit = (
@@ -462,10 +473,13 @@ export function LayoutDesigner(props: LayoutDesignerProps) {
                         }
                       >
                         {activeSection ? (
-                          <SectionRowView
-                            {...rowModel(activeSection, keys.indexOf(activeSection.key))}
-                            overlay
-                          />
+                          // A visual copy only: screen readers follow the real row.
+                          <div aria-hidden inert>
+                            <SectionRowView
+                              {...rowModel(activeSection, keys.indexOf(activeSection.key))}
+                              overlay
+                            />
+                          </div>
                         ) : null}
                       </DragOverlay>
                     </DndContext>
@@ -491,7 +505,7 @@ export function LayoutDesigner(props: LayoutDesignerProps) {
                           renderSection={renderSection}
                           highlightKey={highlightKey}
                           classNames={classNames}
-                          dir={dir}
+                          dir={documentDir}
                         />
                       ) : (
                         <ScreenPreview
@@ -501,7 +515,7 @@ export function LayoutDesigner(props: LayoutDesignerProps) {
                           renderSection={renderSection}
                           highlightKey={highlightKey}
                           classNames={classNames}
-                          dir={dir}
+                          dir={documentDir}
                         />
                       )}
                     </div>

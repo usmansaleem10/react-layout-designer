@@ -9,11 +9,11 @@ import {
 } from 'lucide-react';
 import { DropdownMenu } from 'radix-ui';
 import type { ReactNode } from 'react';
-import type { DesignerLabels } from '../labels';
-import { cn } from '../lib/cn';
-import { usePortalContainer } from './context';
-import { Hint } from './ui/Hint';
-import { iconButton } from './ui/styles';
+import type { DesignerLabels } from '../labels.js';
+import { cn } from '../lib/cn.js';
+import { usePortalContainer } from './context.js';
+import { Hint } from './ui/Hint.js';
+import { iconButton } from './ui/styles.js';
 
 interface SectionRowMenuProps {
   heading: string;

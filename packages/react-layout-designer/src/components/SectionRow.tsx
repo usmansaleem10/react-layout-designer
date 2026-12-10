@@ -3,16 +3,16 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { ChevronRight, GripVertical, Lock } from 'lucide-react';
 import { useId, useState, type CSSProperties, type KeyboardEvent, type Ref } from 'react';
-import { cn } from '../lib/cn';
-import { AlignControl } from './AlignControl';
-import { HeightInput } from './HeightInput';
-import { SectionDetails } from './SectionDetails';
-import { SectionRowMenu } from './SectionRowMenu';
-import type { RowContext, RowModel } from './types';
-import { Hint } from './ui/Hint';
-import { IconButton } from './ui/IconButton';
-import { focusRing, touchTarget } from './ui/styles';
-import { Switch } from './ui/Switch';
+import { cn } from '../lib/cn.js';
+import { AlignControl } from './AlignControl.js';
+import { HeightInput } from './HeightInput.js';
+import { SectionDetails } from './SectionDetails.js';
+import { SectionRowMenu } from './SectionRowMenu.js';
+import type { RowContext, RowModel } from './types.js';
+import { Hint } from './ui/Hint.js';
+import { IconButton } from './ui/IconButton.js';
+import { focusRing, touchTarget } from './ui/styles.js';
+import { Switch } from './ui/Switch.js';
 
 interface HandleProps {
   ref?: Ref<HTMLButtonElement>;
@@ -58,8 +58,8 @@ export function SectionRowView(props: SectionRowViewProps) {
 
   const settings = section[target];
   const lockReason = definition?.locked ?? null;
-  const heading =
-    section.heading.trim() === '' ? (definition?.label ?? section.key) : section.heading;
+  // Defined sections are named by their stable label; the printed heading can differ.
+  const heading = definition?.label ?? (section.heading.trim() || section.key);
   const hidden = !settings.show;
   const errors = issues.filter((issue) => issue.severity === 'error');
   const warnings = issues.filter((issue) => issue.severity === 'warning');
@@ -100,7 +100,7 @@ export function SectionRowView(props: SectionRowViewProps) {
       <div
         className={cn(
           'rld:flex rld:min-h-(--rld-row-height) rld:flex-wrap rld:items-center rld:gap-x-(--rld-row-gap) rld:gap-y-1 rld:px-(--rld-row-padding-x) rld:py-1.5',
-          placeholder && 'rld:invisible',
+          placeholder && 'rld:opacity-0',
           highlighted && !overlay && 'rld:bg-accent/60',
         )}
       >

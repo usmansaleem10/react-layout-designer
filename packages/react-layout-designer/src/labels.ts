@@ -45,6 +45,7 @@ export interface DesignerLabels {
   paediatricMeta: string;
   hiddenMeta: string;
   headingField: string;
+  headingPlaceholder: string;
   contentField: string;
   typeDynamic: string;
   typeStatic: string;
@@ -109,7 +110,8 @@ export const defaultLabels: DesignerLabels = {
   staticMeta: 'Fixed text',
   paediatricMeta: 'Paediatric only',
   hiddenMeta: 'Hidden',
-  headingField: 'Heading',
+  headingField: 'Printed heading',
+  headingPlaceholder: 'No heading',
   contentField: 'Content',
   typeDynamic: 'Document data',
   typeStatic: 'Fixed text',

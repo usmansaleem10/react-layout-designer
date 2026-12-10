@@ -5,8 +5,8 @@ import type {
   LayoutSectionDefinition,
   SectionType,
   Target,
-} from '../model/types';
-import type { DesignerLabels } from '../labels';
+} from '../model/types.js';
+import type { DesignerLabels } from '../labels.js';
 
 /** Slots that accept extra class names through the `classNames` prop. */
 export type LayoutDesignerSlot =

@@ -1,10 +1,14 @@
 import { z } from 'zod';
 
-export const SECTION_KEY_PATTERN = /^[a-z][a-z0-9_]{0,49}$/;
-export const HEADING_MAX = 80;
-export const TEXT_MAX = 1000;
-export const HEIGHT_MIN_MM = 1;
-export const HEIGHT_MAX_MM = 200;
+import {
+  HEADING_MAX,
+  HEIGHT_MAX_MM,
+  HEIGHT_MIN_MM,
+  SECTION_KEY_PATTERN,
+  TEXT_MAX,
+} from './constants.js';
+
+export { HEADING_MAX, HEIGHT_MAX_MM, HEIGHT_MIN_MM, SECTION_KEY_PATTERN, TEXT_MAX };
 
 export const alignSchema = z.enum(['left', 'center', 'right']);
 export const targetSchema = z.enum(['ui', 'print']);

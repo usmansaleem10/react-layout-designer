@@ -1,10 +1,10 @@
 import { AlignCenter, AlignLeft, AlignRight } from 'lucide-react';
 import { ToggleGroup } from 'radix-ui';
-import type { DesignerLabels } from '../labels';
-import { cn } from '../lib/cn';
-import type { Align } from '../model/types';
-import { Hint } from './ui/Hint';
-import { focusRing, touchTarget } from './ui/styles';
+import type { DesignerLabels } from '../labels.js';
+import { cn } from '../lib/cn.js';
+import type { Align } from '../model/types.js';
+import { Hint } from './ui/Hint.js';
+import { focusRing, touchTarget } from './ui/styles.js';
 
 interface AlignControlProps {
   value: Align;

@@ -1,6 +1,6 @@
 import { Switch as RadixSwitch } from 'radix-ui';
-import { cn } from '../../lib/cn';
-import { focusRing } from './styles';
+import { cn } from '../../lib/cn.js';
+import { focusRing } from './styles.js';
 
 interface SwitchProps {
   checked: boolean;

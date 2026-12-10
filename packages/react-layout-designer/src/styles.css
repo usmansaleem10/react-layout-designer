@@ -7,7 +7,10 @@
  * - No preflight. A minimal reset is scoped to `.rld-root` with zero specificity.
  * - Everything sits in the `components` cascade layer, so a host's Tailwind utilities
  *   (passed through `classNames`) override it, and unlayered host CSS can re-theme it.
+ *   The layer order statement below matches Tailwind's, so a host preflight (`base`)
+ *   never overrides these styles, whichever stylesheet loads first.
  */
+@layer theme, base, components, utilities;
 @import './tokens.css' layer(components);
 @import 'tailwindcss/theme.css' layer(components) prefix(rld) theme(inline reference);
 @import 'tailwindcss/utilities.css' layer(components);

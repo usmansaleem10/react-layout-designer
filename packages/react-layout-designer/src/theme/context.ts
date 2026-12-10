@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { Density, LayoutDesignerTheme } from './tokens';
+import type { Density, LayoutDesignerTheme } from './tokens.js';
 
 /**
  * - `inherit` (default): read shadcn/ui variables from the host, follow a `.dark` ancestor.

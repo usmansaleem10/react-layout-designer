@@ -1,5 +1,5 @@
 import { useContext, useMemo, type ReactNode } from 'react';
-import { mergeThemeOptions, ThemeContext, type LayoutDesignerThemeOptions } from './context';
+import { mergeThemeOptions, ThemeContext, type LayoutDesignerThemeOptions } from './context.js';
 
 interface LayoutDesignerThemeProviderProps extends LayoutDesignerThemeOptions {
   children: ReactNode;

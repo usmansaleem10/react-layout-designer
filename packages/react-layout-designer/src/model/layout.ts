@@ -1,4 +1,10 @@
-import { HEADING_MAX, HEIGHT_MAX_MM, HEIGHT_MIN_MM, SECTION_KEY_PATTERN, TEXT_MAX } from './schema';
+import {
+  HEADING_MAX,
+  HEIGHT_MAX_MM,
+  HEIGHT_MIN_MM,
+  SECTION_KEY_PATTERN,
+  TEXT_MAX,
+} from './constants.js';
 import type {
   Align,
   LayoutIssue,
@@ -6,7 +12,7 @@ import type {
   LayoutSectionDefinition,
   SectionType,
   Target,
-} from './types';
+} from './types.js';
 
 /*
  * Pure, immutable helpers for editing a layout. Every function returns a new array
@@ -359,13 +365,15 @@ export function validate(
     }
     seen.add(key);
 
-    if (section.heading.trim() === '') {
+    const definition = definitionByKey.get(key);
+    if (section.heading.trim() === '' && !definition) {
+      // Defined sections are named by their label and may print without a heading.
       add({
         code: 'heading_required',
         severity: 'error',
         key,
         target: null,
-        message: 'Enter a heading.',
+        message: 'Give this section a heading so it can be identified.',
       });
     } else if (section.heading.length > HEADING_MAX) {
       add({
@@ -410,7 +418,6 @@ export function validate(
       });
     }
 
-    const definition = definitionByKey.get(key);
     if (definition?.locked) {
       for (const target of TARGETS) {
         if (!section[target].show) {

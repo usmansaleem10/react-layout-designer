@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import type { DesignerLabels } from '../labels';
-import { cn } from '../lib/cn';
-import { HEIGHT_MAX_MM, HEIGHT_MIN_MM } from '../model/schema';
-import { inputBase, touchTarget } from './ui/styles';
+import type { DesignerLabels } from '../labels.js';
+import { cn } from '../lib/cn.js';
+import { HEIGHT_MAX_MM, HEIGHT_MIN_MM } from '../model/constants.js';
+import { inputBase, touchTarget } from './ui/styles.js';
 
 interface HeightInputProps {
   value: number | null;

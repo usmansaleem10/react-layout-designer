@@ -1,40 +1,43 @@
-// Extracted to dist/styles.css at build time; consumers import it explicitly.
-import './styles.css';
-
 // Component
-export { LayoutDesigner } from './components/LayoutDesigner';
+export { LayoutDesigner } from './components/LayoutDesigner.js';
 export type {
   LayoutAction,
   LayoutChangeMeta,
   LayoutDesignerProps,
-} from './components/LayoutDesigner';
-export type { LayoutDesignerClassNames, LayoutDesignerSlot } from './components/types';
+} from './components/LayoutDesigner.js';
+export type { LayoutDesignerClassNames, LayoutDesignerSlot } from './components/types.js';
 
 // History
-export { useLayoutHistory } from './hooks/useLayoutHistory';
+export { useLayoutHistory } from './hooks/useLayoutHistory.js';
 export type {
   HistoryChangeMeta,
   LayoutHistory,
   LayoutHistoryControls,
   UseLayoutHistoryOptions,
-} from './hooks/useLayoutHistory';
+} from './hooks/useLayoutHistory.js';
 
 // Labels (i18n)
-export { defaultLabels } from './labels';
-export type { DesignerLabels } from './labels';
+export { defaultLabels } from './labels.js';
+export type { DesignerLabels } from './labels.js';
 
 // Theming
-export { darkTheme, densityPresets, lightTheme, themeToCssVars, tokenSpecs } from './theme/tokens';
+export {
+  darkTheme,
+  densityPresets,
+  lightTheme,
+  themeToCssVars,
+  tokenSpecs,
+} from './theme/tokens.js';
 export type {
   Density,
   LayoutDesignerTheme,
   ThemeToken,
   ThemeValues,
   TokenSpec,
-} from './theme/tokens';
-export { LayoutDesignerThemeProvider } from './theme/ThemeProvider';
-export { useLayoutDesignerTheme } from './theme/context';
-export type { ColorScheme, LayoutDesignerThemeOptions } from './theme/context';
+} from './theme/tokens.js';
+export { LayoutDesignerThemeProvider } from './theme/ThemeProvider.js';
+export { useLayoutDesignerTheme } from './theme/context.js';
+export type { ColorScheme, LayoutDesignerThemeOptions } from './theme/context.js';
 
 // Model
 export {
@@ -60,22 +63,24 @@ export {
   toggle,
   uniqueKey,
   validate,
-} from './model/layout';
+} from './model/layout.js';
 export {
-  alignSchema,
   HEADING_MAX,
   HEIGHT_MAX_MM,
   HEIGHT_MIN_MM,
+  SECTION_KEY_PATTERN,
+  TEXT_MAX,
+} from './model/constants.js';
+export {
+  alignSchema,
   layoutSchema,
   layoutSectionDefinitionSchema,
   layoutSectionSchema,
   printSettingsSchema,
-  SECTION_KEY_PATTERN,
   sectionTypeSchema,
   targetSchema,
   targetSettingsSchema,
-  TEXT_MAX,
-} from './model/schema';
+} from './model/schema.js';
 export type {
   Align,
   IssueCode,
@@ -87,4 +92,4 @@ export type {
   SectionType,
   Target,
   TargetSettings,
-} from './model/types';
+} from './model/types.js';

@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
-import { cn } from '../../lib/cn';
-import { Hint } from './Hint';
-import { iconButton } from './styles';
+import { cn } from '../../lib/cn.js';
+import { Hint } from './Hint.js';
+import { iconButton } from './styles.js';
 
 interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label'> {
   /** Accessible name, also shown as the tooltip. */

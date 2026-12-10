@@ -55,7 +55,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
-    "check:package": "publint --strict && attw --pack . --profile esm-only",
+    "check:package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints styles.css",
     "size": "size-limit",
     "tokens": "node scripts/generate-tokens.mjs"
   },

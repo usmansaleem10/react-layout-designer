@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import type { DesignerLabels } from '../labels';
-import { cn } from '../lib/cn';
-import type { LayoutSection, Target } from '../model/types';
-import type { LayoutDesignerClassNames } from './types';
+import type { DesignerLabels } from '../labels.js';
+import { cn } from '../lib/cn.js';
+import type { LayoutSection, Target } from '../model/types.js';
+import type { LayoutDesignerClassNames } from './types.js';
 
 export type RenderSectionPreview = (section: LayoutSection, target: Target) => ReactNode;
 

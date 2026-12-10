@@ -1,12 +1,12 @@
 import { Monitor, Printer, Redo2, RotateCcw, Undo2 } from 'lucide-react';
 import { ToggleGroup } from 'radix-ui';
-import type { LayoutHistoryControls } from '../hooks/useLayoutHistory';
-import type { DesignerLabels } from '../labels';
-import { cn } from '../lib/cn';
-import type { Target } from '../model/types';
-import { Hint } from './ui/Hint';
-import { IconButton } from './ui/IconButton';
-import { focusRing, outlineButton, touchTarget } from './ui/styles';
+import type { LayoutHistoryControls } from '../hooks/useLayoutHistory.js';
+import type { DesignerLabels } from '../labels.js';
+import { cn } from '../lib/cn.js';
+import type { Target } from '../model/types.js';
+import { Hint } from './ui/Hint.js';
+import { IconButton } from './ui/IconButton.js';
+import { focusRing, outlineButton, touchTarget } from './ui/styles.js';
 
 interface ToolbarProps {
   target: Target;
