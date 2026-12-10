@@ -1,0 +1,112 @@
+/*
+ * Library stylesheet.
+ *
+ * - Every utility class carries the `rld:` prefix, so nothing collides with the host.
+ * - Theme values are inlined into utilities (`theme(inline reference)`), so no
+ *   variables are written to :root. All tokens live on `.rld-root`.
+ * - No preflight. A minimal reset is scoped to `.rld-root` with zero specificity.
+ * - Everything sits in the `components` cascade layer, so a host's Tailwind utilities
+ *   (passed through `classNames`) override it, and unlayered host CSS can re-theme it.
+ */
+@import './tokens.css' layer(components);
+@import 'tailwindcss/theme.css' layer(components) prefix(rld) theme(inline reference);
+@import 'tailwindcss/utilities.css' layer(components);
+
+@source './';
+
+@theme inline reference {
+  --color-background: var(--rld-color-background);
+  --color-foreground: var(--rld-color-foreground);
+  --color-card: var(--rld-color-card);
+  --color-card-foreground: var(--rld-color-card-foreground);
+  --color-popover: var(--rld-color-popover);
+  --color-popover-foreground: var(--rld-color-popover-foreground);
+  --color-muted: var(--rld-color-muted);
+  --color-muted-foreground: var(--rld-color-muted-foreground);
+  --color-accent: var(--rld-color-accent);
+  --color-accent-foreground: var(--rld-color-accent-foreground);
+  --color-primary: var(--rld-color-primary);
+  --color-primary-foreground: var(--rld-color-primary-foreground);
+  --color-border: var(--rld-color-border);
+  --color-input: var(--rld-color-input);
+  --color-ring: var(--rld-color-ring);
+  --color-destructive: var(--rld-color-destructive);
+  --color-warning: var(--rld-color-warning);
+  --color-canvas: var(--rld-color-canvas);
+  --color-paper: var(--rld-color-paper);
+  --color-paper-foreground: var(--rld-color-paper-foreground);
+  --color-paper-muted: var(--rld-color-paper-muted);
+  --color-paper-rule: var(--rld-color-paper-rule);
+  --radius-sm: calc(var(--rld-radius) - 0.25rem);
+  --radius-md: var(--rld-radius);
+  --radius-lg: calc(var(--rld-radius) + 0.125rem);
+  --radius-xl: calc(var(--rld-radius) + 0.25rem);
+  --font-sans: var(--rld-font-sans);
+  --shadow-card: var(--rld-shadow-card);
+  --shadow-pop: var(--rld-shadow-pop);
+  --default-transition-duration: var(--rld-motion-duration);
+  --animate-fade-in: rld-fade-in var(--rld-motion-duration) ease-out;
+
+  @keyframes rld-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-2px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer components {
+  :where(.rld-root) {
+    font-family: var(--rld-font-sans);
+    font-size: var(--rld-font-size);
+    line-height: 1.5;
+    color: var(--rld-color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Scoped reset: zero specificity, so every utility wins. */
+  :where(.rld-root, .rld-root *) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--rld-color-border);
+  }
+  :where(.rld-root) :where(button, input, textarea, select) {
+    font: inherit;
+    color: inherit;
+    background-color: transparent;
+    letter-spacing: inherit;
+  }
+  :where(.rld-root) :where(button, [role='button']) {
+    cursor: pointer;
+  }
+  :where(.rld-root) :where(ol, ul) {
+    list-style: none;
+  }
+  :where(.rld-root) :where(svg) {
+    display: block;
+    flex-shrink: 0;
+  }
+  :where(.rld-root) :where(h1, h2, h3, h4) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  :where(.rld-root) :where(table) {
+    border-collapse: collapse;
+  }
+}
+
+/* Ruled blank space that shows a section's reserved minimum height on paper. */
+@utility paper-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--mm) * 6 - 1px),
+    var(--rld-color-paper-rule) calc(var(--mm) * 6 - 1px),
+    var(--rld-color-paper-rule) calc(var(--mm) * 6)
+  );
+}
