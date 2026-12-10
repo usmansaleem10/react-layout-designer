@@ -1,5 +1,5 @@
-import { createLayout } from '../model/layout';
-import type { LayoutSection, LayoutSectionDefinition } from '../model/types';
+import { createLayout } from '../model/layout.js';
+import type { LayoutSection, LayoutSectionDefinition } from '../model/types.js';
 
 export const definitions: LayoutSectionDefinition[] = [
   {

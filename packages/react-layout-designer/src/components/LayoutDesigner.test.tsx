@@ -1,11 +1,11 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { orderedKeys, setType } from '../model/layout';
-import type { LayoutSection } from '../model/types';
-import { definitions, makeLayout } from '../test/fixtures';
-import { Harness } from '../test/Harness';
-import { LayoutDesigner } from './LayoutDesigner';
+import { orderedKeys, setType } from '../model/layout.js';
+import type { LayoutSection } from '../model/types.js';
+import { definitions, makeLayout } from '../test/fixtures.js';
+import { Harness } from '../test/Harness.js';
+import { LayoutDesigner } from './LayoutDesigner.js';
 
 const rowOrder = () =>
   within(screen.getByRole('list', { name: 'Sections' }))
@@ -264,11 +264,14 @@ describe('LayoutDesigner', () => {
     expect(screen.getByRole('radio', { name: 'کاغذ پر' })).toBeInTheDocument();
     expect(screen.getByRole('switch', { name: 'دکھائیں Vitals' })).toBeInTheDocument();
     expect(document.querySelectorAll('.host-row')).toHaveLength(5);
+    expect(screen.getByTestId('paper-page')).toHaveAttribute('dir', 'rtl');
   });
 
   it('uses renderSectionPreview before sample data', () => {
     render(
       <LayoutDesigner
+        dir="rtl"
+        documentDir="ltr"
         definitions={definitions}
         value={makeLayout()}
         onChange={() => undefined}
@@ -280,6 +283,7 @@ describe('LayoutDesigner', () => {
       />,
     );
     expect(screen.getByText('custom ui')).toBeInTheDocument();
+    expect(screen.getByTestId('screen-preview')).toHaveAttribute('dir', 'ltr');
     expect(screen.getByText('from sample data')).toBeInTheDocument();
     expect(screen.getAllByText('No sample data').length).toBeGreaterThan(0);
   });

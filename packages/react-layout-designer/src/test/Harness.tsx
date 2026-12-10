@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { LayoutDesigner, type LayoutDesignerProps } from '../components/LayoutDesigner';
-import { useLayoutHistory } from '../hooks/useLayoutHistory';
-import type { LayoutSection } from '../model/types';
-import { definitions, makeLayout } from './fixtures';
+import { LayoutDesigner, type LayoutDesignerProps } from '../components/LayoutDesigner.js';
+import { useLayoutHistory } from '../hooks/useLayoutHistory.js';
+import type { LayoutSection } from '../model/types.js';
+import { definitions, makeLayout } from './fixtures.js';
 
 type HarnessProps = Partial<LayoutDesignerProps> & {
   initial?: LayoutSection[];

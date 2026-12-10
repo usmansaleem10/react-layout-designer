@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { definitions, makeLayout } from '../test/fixtures';
-import { layoutSchema, layoutSectionDefinitionSchema, layoutSectionSchema } from './schema';
+import { definitions, makeLayout } from '../test/fixtures.js';
+import { layoutSchema, layoutSectionDefinitionSchema, layoutSectionSchema } from './schema.js';
 
 describe('zod schemas', () => {
   it('parse a valid layout and definitions', () => {

@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { useLayoutHistory } from './useLayoutHistory';
+import { useLayoutHistory } from './useLayoutHistory.js';
 
 describe('useLayoutHistory', () => {
   it('starts with the initial value and nothing to undo', () => {

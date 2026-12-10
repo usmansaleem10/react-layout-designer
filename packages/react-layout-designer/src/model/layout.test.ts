@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { definitions, makeLayout } from '../test/fixtures';
+import { definitions, makeLayout } from '../test/fixtures.js';
 import {
   createLayout,
   indexOf,
@@ -23,8 +23,8 @@ import {
   toggle,
   uniqueKey,
   validate,
-} from './layout';
-import type { LayoutSection } from './types';
+} from './layout.js';
+import type { LayoutSection } from './types.js';
 
 const codes = (sections: LayoutSection[]) => validate(sections, definitions).map((i) => i.code);
 
@@ -343,8 +343,7 @@ describe('validate', () => {
   });
 
   it('flags heading, text and height problems', () => {
-    let layout = setHeading(makeLayout(), 'vitals', '  ');
-    layout = setHeading(layout, 'advice', 'x'.repeat(81));
+    let layout = setHeading(makeLayout(), 'advice', 'x'.repeat(81));
     layout = setType(layout, 'growth', 'static');
     layout = layout.map((s) =>
       s.key === 'medicines'
@@ -354,7 +353,6 @@ describe('validate', () => {
     const issues = validate(layout, definitions);
     expect(issues.map((i) => i.code)).toEqual(
       expect.arrayContaining([
-        'heading_required',
         'heading_too_long',
         'static_text_empty',
         'text_too_long',
@@ -364,6 +362,12 @@ describe('validate', () => {
     expect(issues.find((i) => i.code === 'static_text_empty')?.severity).toBe('warning');
     expect(isValid(issues)).toBe(false);
     expect(isValid(issues.filter((i) => i.severity === 'warning'))).toBe(true);
+  });
+
+  it('requires a heading only for sections without a definition', () => {
+    const { sections, key } = insertStaticAfter(setHeading(makeLayout(), 'vitals', ''), 'advice');
+    const issues = validate(setHeading(sections, key, ' '), definitions);
+    expect(issues.filter((i) => i.code === 'heading_required').map((i) => i.key)).toEqual([key]);
   });
 
   it('flags locked sections that are hidden or static', () => {

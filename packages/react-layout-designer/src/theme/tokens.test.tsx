@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { LayoutDesigner } from '../components/LayoutDesigner';
-import { definitions, makeLayout } from '../test/fixtures';
-import { mergeThemeOptions } from './context';
-import { LayoutDesignerThemeProvider } from './ThemeProvider';
-import { darkTheme, lightTheme, renderTokenCss, themeToCssVars, tokenSpecs } from './tokens';
+import { LayoutDesigner } from '../components/LayoutDesigner.js';
+import { definitions, makeLayout } from '../test/fixtures.js';
+import { mergeThemeOptions } from './context.js';
+import { LayoutDesignerThemeProvider } from './ThemeProvider.js';
+import { darkTheme, lightTheme, renderTokenCss, themeToCssVars, tokenSpecs } from './tokens.js';
 
 describe('theme tokens', () => {
   it('keeps src/tokens.css in sync with tokens.ts (run `pnpm tokens` to regenerate)', () => {
