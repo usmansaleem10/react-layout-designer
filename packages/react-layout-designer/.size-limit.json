@@ -21,7 +21,7 @@
     "path": "dist/index.js",
     "import": "{ LayoutDesigner }",
     "ignore": ["react", "react-dom"],
-    "limit": "80 kB"
+    "limit": "60 kB"
   },
   {
     "name": "Model helpers only",
@@ -32,6 +32,7 @@
   {
     "name": "Stylesheet",
     "path": "dist/styles.css",
-    "limit": "8 kB"
+    "limit": "8 kB",
+    "rolldown": false
   }
 ]
