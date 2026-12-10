@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Accessible drag-and-drop document layout designer for React, with a live A4 preview."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>react-layout-designer</title>
+    <script>
+      // Apply the saved or preferred colour scheme before first paint.
+      const stored = localStorage.getItem('rld-demo-theme');
+      const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

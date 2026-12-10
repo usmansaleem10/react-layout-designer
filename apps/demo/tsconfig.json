@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@usmansaleem10/react-layout-designer": ["../../packages/react-layout-designer/src/index.ts"]
+    }
+  },
+  "include": ["src", "e2e", "*.config.ts"]
+}

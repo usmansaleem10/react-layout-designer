@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * The demo plays the host app. It defines shadcn/ui-style variables, and the designer
+ * picks them up automatically through its --rld- token fallbacks.
+ */
+:root {
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.22 0.01 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.01 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.01 260);
+  --muted: oklch(0.965 0.003 260);
+  --muted-foreground: oklch(0.5 0.015 260);
+  --accent: oklch(0.955 0.006 260);
+  --accent-foreground: oklch(0.22 0.01 260);
+  --primary: oklch(0.52 0.17 258);
+  --primary-foreground: oklch(0.99 0 0);
+  --border: oklch(0.91 0.005 260);
+  --input: oklch(0.86 0.007 260);
+  --ring: oklch(0.6 0.16 258);
+  --destructive: oklch(0.55 0.2 27);
+  --radius: 0.5rem;
+  color-scheme: light;
+}
+
+.dark {
+  --background: oklch(0.16 0.005 260);
+  --foreground: oklch(0.94 0.004 260);
+  --card: oklch(0.2 0.006 260);
+  --card-foreground: oklch(0.94 0.004 260);
+  --popover: oklch(0.22 0.007 260);
+  --popover-foreground: oklch(0.94 0.004 260);
+  --muted: oklch(0.24 0.007 260);
+  --muted-foreground: oklch(0.7 0.012 260);
+  --accent: oklch(0.27 0.009 260);
+  --accent-foreground: oklch(0.94 0.004 260);
+  --primary: oklch(0.7 0.15 258);
+  --primary-foreground: oklch(0.16 0.01 260);
+  --border: oklch(0.29 0.008 260);
+  --input: oklch(0.36 0.01 260);
+  --ring: oklch(0.72 0.14 258);
+  --destructive: oklch(0.7 0.18 25);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-md: var(--radius);
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans text-sm antialiased;
+  }
+}
