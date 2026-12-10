@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Library code (dependencies excluded)",
+    "path": "dist/index.js",
+    "import": "*",
+    "ignore": [
+      "react",
+      "react-dom",
+      "@dnd-kit/core",
+      "@dnd-kit/sortable",
+      "@dnd-kit/utilities",
+      "@dnd-kit/modifiers",
+      "radix-ui",
+      "lucide-react",
+      "zod"
+    ],
+    "limit": "14 kB"
+  },
+  {
+    "name": "LayoutDesigner with dependencies (React excluded)",
+    "path": "dist/index.js",
+    "import": "{ LayoutDesigner }",
+    "ignore": ["react", "react-dom"],
+    "limit": "80 kB"
+  },
+  {
+    "name": "Model helpers only",
+    "path": "dist/index.js",
+    "import": "{ reorder, toggle, validate }",
+    "limit": "2 kB"
+  },
+  {
+    "name": "Stylesheet",
+    "path": "dist/styles.css",
+    "limit": "8 kB"
+  }
+]
