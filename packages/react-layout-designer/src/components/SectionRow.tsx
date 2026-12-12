@@ -45,6 +45,7 @@ export function SectionRowView(props: SectionRowViewProps) {
     labels,
     actions,
     classNames,
+    allowCustomSections,
     handle,
     overlay = false,
     placeholder = false,
@@ -222,6 +223,7 @@ export function SectionRowView(props: SectionRowViewProps) {
             labels={labels}
             isFirst={position === 1}
             isLast={position === total}
+            canAddText={allowCustomSections}
             removable={definition === undefined}
             onMove={(delta) => actions.move(section.key, delta)}
             onMoveToEdge={(edge) => actions.moveToEdge(section.key, edge)}

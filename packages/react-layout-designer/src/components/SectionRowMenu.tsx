@@ -20,6 +20,7 @@ interface SectionRowMenuProps {
   labels: DesignerLabels;
   isFirst: boolean;
   isLast: boolean;
+  canAddText: boolean;
   removable: boolean;
   onMove: (delta: number) => void;
   onMoveToEdge: (edge: 'top' | 'bottom') => void;
@@ -70,6 +71,7 @@ export function SectionRowMenu({
   labels,
   isFirst,
   isLast,
+  canAddText,
   removable,
   onMove,
   onMoveToEdge,
@@ -107,10 +109,14 @@ export function SectionRowMenu({
           >
             {labels.moveToBottom}
           </Item>
-          <DropdownMenu.Separator className={separator} />
-          <Item icon={<TextCursorInput />} onSelect={onAddTextBelow}>
-            {labels.addTextBelow}
-          </Item>
+          {canAddText && (
+            <>
+              <DropdownMenu.Separator className={separator} />
+              <Item icon={<TextCursorInput />} onSelect={onAddTextBelow}>
+                {labels.addTextBelow}
+              </Item>
+            </>
+          )}
           {removable && (
             <>
               <DropdownMenu.Separator className={separator} />

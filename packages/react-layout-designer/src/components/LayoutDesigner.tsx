@@ -78,6 +78,18 @@ export interface LayoutDesignerProps {
    * `sampleData` (dynamic) or the section text (static).
    */
   renderSectionPreview?: ((section: LayoutSection, target: Target) => ReactNode) | undefined;
+  /**
+   * Replaces the whole built-in preview, for example with HTML the server renders. Gets every
+   * section of the layout (hidden ones included) and the current target. While a row is
+   * dragged, the orders are the projected ones, so debounce any request made from it.
+   */
+  renderPreview?: ((sections: readonly LayoutSection[], target: Target) => ReactNode) | undefined;
+  /**
+   * Whether users can add their own fixed-text sections. Turn it off when the document type
+   * only accepts the sections in `definitions`. Existing ones can still be removed.
+   * Defaults to `true`.
+   */
+  allowCustomSections?: boolean | undefined;
   /** Last saved layout. Enables the dirty indicator and the Reset button. */
   baseline?: readonly LayoutSection[] | undefined;
   /** Undo/redo controls, typically from `useLayoutHistory`. Enables buttons and shortcuts. */
@@ -119,6 +131,8 @@ export function LayoutDesigner(props: LayoutDesignerProps) {
     onChange,
     sampleData,
     renderSectionPreview,
+    renderPreview,
+    allowCustomSections = true,
     baseline,
     history,
     defaultTarget = 'print',
@@ -181,6 +195,10 @@ export function LayoutDesigner(props: LayoutDesignerProps) {
     if (from === -1 || to === -1) return sorted;
     return arrayMove(sorted, from, to);
   }, [drag, keys, sorted]);
+
+  /** The layout as it would be if the dragged row were dropped now. */
+  const projectedLayout = () =>
+    drag?.overKey ? model.reorder(value, target, drag.key, keys.indexOf(drag.overKey)) : value;
 
   const position = (key: string) => keys.indexOf(key) + 1;
   const headingOf = (key: UniqueIdentifier) => {
@@ -339,6 +357,7 @@ export function LayoutDesigner(props: LayoutDesignerProps) {
     labels,
     actions,
     classNames,
+    allowCustomSections,
   });
 
   const activeSection = drag ? sorted.find((section) => section.key === drag.key) : undefined;
@@ -497,7 +516,9 @@ export function LayoutDesigner(props: LayoutDesignerProps) {
                       </p>
                     </div>
                     <div className="rld:bg-canvas rld:p-(--rld-panel-padding)">
-                      {target === 'print' ? (
+                      {renderPreview ? (
+                        renderPreview(projectedLayout(), target)
+                      ) : target === 'print' ? (
                         <PaperPreview
                           sections={previewSections}
                           target={target}

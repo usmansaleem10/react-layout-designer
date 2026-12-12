@@ -86,24 +86,39 @@ export function PrescriptionLayoutSettings({ saved }: { saved?: LayoutSection[] 
 
 ### `<LayoutDesigner>`
 
-| Prop                                          | Type                                         | Default             | Description                                                                                                                               |
-| --------------------------------------------- | -------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `definitions`                                 | `LayoutSectionDefinition[]`                  | required            | Sections the document type offers, with lock reasons.                                                                                     |
-| `value`                                       | `LayoutSection[]`                            | required            | The current layout. The component is controlled.                                                                                          |
-| `onChange`                                    | `(next, meta) => void`                       | required            | Called after every edit. `meta` has `action`, `key`, `target` and a `coalesceKey` for typing.                                             |
-| `sampleData`                                  | `Record<string, ReactNode>`                  |                     | Preview content for dynamic sections, by key.                                                                                             |
-| `renderSectionPreview`                        | `(section, target) => ReactNode`             |                     | Full control over a section's preview. Return `undefined` to fall back.                                                                   |
-| `baseline`                                    | `LayoutSection[]`                            |                     | The last saved layout. Turns on the dirty indicator and Reset.                                                                            |
-| `history`                                     | `LayoutHistoryControls`                      |                     | Undo/redo controls, usually from `useLayoutHistory`. Turns on the buttons and shortcuts.                                                  |
-| `target` / `defaultTarget` / `onTargetChange` | `'print' \| 'ui'`                            | `'print'`           | Controlled or uncontrolled target.                                                                                                        |
-| `labels`                                      | `Partial<DesignerLabels>`                    | English             | Replace any string. Some are functions, for example `dragHandle(heading)`.                                                                |
-| `dir`                                         | `'ltr' \| 'rtl'`                             | `'ltr'`             | Interface direction.                                                                                                                      |
-| `documentDir`                                 | `'ltr' \| 'rtl'`                             | `dir`               | Direction of the previewed document.                                                                                                      |
-| `theme`                                       | `LayoutDesignerTheme`                        |                     | Token overrides, written as CSS variables on the root.                                                                                    |
-| `colorScheme`                                 | `'inherit' \| 'light' \| 'dark' \| 'system'` | `'inherit'`         | See [Theming](#theming).                                                                                                                  |
-| `density`                                     | `'comfortable' \| 'compact'`                 | `'comfortable'`     | Row height, padding and control size.                                                                                                     |
-| `classNames`                                  | `Partial<Record<Slot, string>>`              |                     | Extra classes for `root`, `toolbar`, `panel`, `list`, `row`, `handle`, `details`, `preview`, `page`, `screen`, `previewSection`, `empty`. |
-| `aria-label`                                  | `string`                                     | `'Layout designer'` | Accessible name of the region.                                                                                                            |
+| Prop                                          | Type                                         | Default             | Description                                                                                                                                                                  |
+| --------------------------------------------- | -------------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `definitions`                                 | `LayoutSectionDefinition[]`                  | required            | Sections the document type offers, with lock reasons.                                                                                                                        |
+| `value`                                       | `LayoutSection[]`                            | required            | The current layout. The component is controlled.                                                                                                                             |
+| `onChange`                                    | `(next, meta) => void`                       | required            | Called after every edit. `meta` has `action`, `key`, `target` and a `coalesceKey` for typing.                                                                                |
+| `sampleData`                                  | `Record<string, ReactNode>`                  |                     | Preview content for dynamic sections, by key.                                                                                                                                |
+| `renderSectionPreview`                        | `(section, target) => ReactNode`             |                     | Full control over a section's preview. Return `undefined` to fall back.                                                                                                      |
+| `renderPreview`                               | `(sections, target) => ReactNode`            |                     | Replaces the whole built-in preview, for example with HTML your server renders. See [Your own preview](#your-own-preview).                                                   |
+| `allowCustomSections`                         | `boolean`                                    | `true`              | Set to `false` when a document only accepts the sections in `definitions`. The row menu then has no "Add text section below"; existing custom sections can still be removed. |
+| `baseline`                                    | `LayoutSection[]`                            |                     | The last saved layout. Turns on the dirty indicator and Reset.                                                                                                               |
+| `history`                                     | `LayoutHistoryControls`                      |                     | Undo/redo controls, usually from `useLayoutHistory`. Turns on the buttons and shortcuts.                                                                                     |
+| `target` / `defaultTarget` / `onTargetChange` | `'print' \| 'ui'`                            | `'print'`           | Controlled or uncontrolled target.                                                                                                                                           |
+| `labels`                                      | `Partial<DesignerLabels>`                    | English             | Replace any string. Some are functions, for example `dragHandle(heading)`.                                                                                                   |
+| `dir`                                         | `'ltr' \| 'rtl'`                             | `'ltr'`             | Interface direction.                                                                                                                                                         |
+| `documentDir`                                 | `'ltr' \| 'rtl'`                             | `dir`               | Direction of the previewed document.                                                                                                                                         |
+| `theme`                                       | `LayoutDesignerTheme`                        |                     | Token overrides, written as CSS variables on the root.                                                                                                                       |
+| `colorScheme`                                 | `'inherit' \| 'light' \| 'dark' \| 'system'` | `'inherit'`         | See [Theming](#theming).                                                                                                                                                     |
+| `density`                                     | `'comfortable' \| 'compact'`                 | `'comfortable'`     | Row height, padding and control size.                                                                                                                                        |
+| `classNames`                                  | `Partial<Record<Slot, string>>`              |                     | Extra classes for `root`, `toolbar`, `panel`, `list`, `row`, `handle`, `details`, `preview`, `page`, `screen`, `previewSection`, `empty`.                                    |
+| `aria-label`                                  | `string`                                     | `'Layout designer'` | Accessible name of the region.                                                                                                                                               |
+
+### Your own preview
+
+If your server already renders the document, show that instead, so the preview always matches the printout:
+
+```tsx
+<LayoutDesigner
+  {...props}
+  renderPreview={(sections, target) => <ServerPreview sections={sections} target={target} />}
+/>
+```
+
+`sections` is the whole layout, hidden sections included. While a row is dragged it has the order the layout would get if the row were dropped, so wait for it to settle before sending a request.
 
 ### `useLayoutHistory(initial, { limit = 100 })`
 
