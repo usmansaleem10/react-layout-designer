@@ -40,9 +40,10 @@ export function AlignControl({ value, onChange, heading, labels }: AlignControlP
           <ToggleGroup.Item
             value={option}
             aria-label={labels[label]}
+            // Not data-state: the tooltip trigger around this button overwrites it.
             className={cn(
               'rld:inline-flex rld:size-6 rld:items-center rld:justify-center rld:rounded-sm rld:text-muted-foreground',
-              'rld:hover:text-foreground rld:data-[state=on]:bg-card rld:data-[state=on]:text-foreground rld:data-[state=on]:shadow-card',
+              'rld:hover:text-foreground rld:aria-checked:bg-card rld:aria-checked:text-foreground rld:aria-checked:shadow-card',
               'rld:motion-safe:transition-colors rld:motion-safe:duration-(--rld-motion-duration)',
               focusRing,
               touchTarget,
