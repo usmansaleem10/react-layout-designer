@@ -56,4 +56,6 @@ export interface RowContext {
   labels: DesignerLabels;
   actions: RowActions;
   classNames: LayoutDesignerClassNames;
+  /** Whether the row menu offers to add a fixed-text section. */
+  allowCustomSections: boolean;
 }

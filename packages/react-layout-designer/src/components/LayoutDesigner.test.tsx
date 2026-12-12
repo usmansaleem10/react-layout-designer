@@ -1,9 +1,9 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { orderedKeys, setType } from '../model/layout.js';
+import { insertStaticAfter, orderedKeys, setType } from '../model/layout.js';
 import type { LayoutSection } from '../model/types.js';
-import { definitions, makeLayout } from '../test/fixtures.js';
+import { definitions, keysOf, makeLayout } from '../test/fixtures.js';
 import { Harness } from '../test/Harness.js';
 import { LayoutDesigner } from './LayoutDesigner.js';
 
@@ -286,6 +286,81 @@ describe('LayoutDesigner', () => {
     expect(screen.getByTestId('screen-preview')).toHaveAttribute('dir', 'ltr');
     expect(screen.getByText('from sample data')).toBeInTheDocument();
     expect(screen.getAllByText('No sample data').length).toBeGreaterThan(0);
+  });
+
+  it('replaces the built-in preview with renderPreview, given the current layout and target', async () => {
+    const { user } = setup({
+      renderPreview: (sections, target) => (
+        <p data-testid="host-preview">{`${target}: ${orderedKeys(sections, target).join(' ')}`}</p>
+      ),
+    });
+    const preview = within(screen.getByRole('region', { name: 'Preview' })).getByTestId(
+      'host-preview',
+    );
+    expect(preview).toHaveTextContent('print: patient vitals growth medicines advice');
+    expect(screen.queryByTestId('paper-page')).not.toBeInTheDocument();
+
+    screen.getByRole('switch', { name: 'Show Vitals' }).focus();
+    await user.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    expect(preview).toHaveTextContent('print: patient growth vitals medicines advice');
+
+    await user.click(screen.getByRole('radio', { name: 'On screen' }));
+    expect(preview).toHaveTextContent('ui: patient vitals growth medicines advice');
+    expect(screen.queryByTestId('screen-preview')).not.toBeInTheDocument();
+  });
+
+  it('gives renderPreview the projected order while a row is dragged', async () => {
+    const { user, onLayout } = setup({
+      renderPreview: (sections, target) => (
+        <p data-testid="host-preview">{orderedKeys(sections, target).join(' ')}</p>
+      ),
+    });
+    // jsdom has no layout: stack the rows so the keyboard sensor can find the next one.
+    const rect = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        // The row itself, anything inside it, or a wrapper around it (its list item, the overlay).
+        const row = this.closest('[data-section-key]') ?? this.querySelector('[data-section-key]');
+        const index = keysOf(makeLayout()).indexOf(row?.getAttribute('data-section-key') ?? '');
+        return new DOMRect(0, Math.max(index, 0) * 50, 300, 50);
+      });
+    try {
+      screen.getByRole('button', { name: 'Drag to reorder Vitals' }).focus();
+      await user.keyboard('[Space]');
+      await screen.findByText('Vitals moved to position 2 of 5.');
+      await user.keyboard('{ArrowDown}');
+      await waitFor(() => {
+        expect(screen.getByTestId('host-preview')).toHaveTextContent(
+          'patient growth vitals medicines advice',
+        );
+      });
+      expect(onLayout).not.toHaveBeenCalled();
+
+      await user.keyboard('{Escape}');
+      await waitFor(() => {
+        expect(screen.getByTestId('host-preview')).toHaveTextContent(
+          'patient vitals growth medicines advice',
+        );
+      });
+    } finally {
+      rect.mockRestore();
+    }
+  });
+
+  it('does not offer new sections when allowCustomSections is false, but can remove old ones', async () => {
+    const initial = insertStaticAfter(makeLayout(), 'advice', 'Note').sections;
+    const { user, last } = setup({ allowCustomSections: false, initial });
+
+    await user.click(screen.getByRole('button', { name: 'More actions for Advice' }));
+    expect(await screen.findByRole('menuitem', { name: 'Move to top' })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('menuitem', { name: 'Add text section below' }),
+    ).not.toBeInTheDocument();
+    await user.keyboard('{Escape}');
+
+    await user.click(screen.getByRole('button', { name: 'More actions for Note' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Remove section' }));
+    expect(keysOf(last())).toEqual(keysOf(makeLayout()));
   });
 
   it('supports a controlled target', async () => {
